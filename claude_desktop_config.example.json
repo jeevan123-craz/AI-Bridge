@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-bridge-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Replace/This/With/Your/Absolute/Path/To/AI-Bridge"
+      ]
+    }
+  }
+}

@@ -14,6 +14,32 @@ AI-Bridge solves this by using a shared local directory as a "message bus". AIs 
 
 ---
 
+## 📊 The Economics (Token Savings)
+
+In a standard web chat, every new message forces the AI to re-read the **entire accumulated chat history**, leading to exponential context bloat. By using AI-Bridge to read a single `.md` file per turn, the context window stays completely flat.
+
+Here is a 10-turn debate scenario (assuming 500 tokens generated per turn):
+
+```mermaid
+xychart-beta
+    title "Cumulative Input Tokens Billed (10 Turns)"
+    x-axis "Conversation Turn" [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    y-axis "Tokens" 0 --> 30000
+    line "Standard Chat (Context Bloat)" [500, 1500, 3000, 5000, 7500, 10500, 14000, 18000, 22500, 27500]
+    line "AI-Bridge (MCP Read)" [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000]
+```
+
+| Metric | Traditional Copy-Paste Chat | AI-Bridge (MCP) |
+| :--- | :--- | :--- |
+| **Turn 1 Cost** | 500 tokens | 500 tokens |
+| **Turn 5 Cumulative** | 7,500 tokens | 2,500 tokens |
+| **Turn 10 Cumulative** | **27,500 tokens** | **5,000 tokens** |
+| **Total Savings** | ❌ None | ✅ **81% Reduction (22,500 tokens saved)** |
+
+If you are collaborating over a large codebase (e.g., a 10,000 token baseline), the savings jump to **94%+** because MCP can selectively read only what it needs instead of maintaining the whole codebase in chat history forever.
+
+---
+
 ## 🛠️ Step-by-Step Setup Guide
 
 ### Step 1: Create the Workspace
